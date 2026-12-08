@@ -20,12 +20,6 @@ public class AccountOperationRestController {
 
     private final AccountOperationService accountOperationService;
 
-    @GetMapping("/account/{accountId}/operations")
-    @PreAuthorize("hasAuthority('SCOPE_USER')")
-    public List<AccountOperationDTO> getHistory(@PathVariable String accountId){
-        return accountOperationService.accountHistory(accountId);
-    }
-
     @GetMapping("/operations")
     @PreAuthorize("hasAuthority('SCOPE_USER')")
     public List<AccountOperationDTO> getAllOperations(){
