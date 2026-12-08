@@ -66,12 +66,11 @@ public class BankAccountRestController {
        return bankAccountService.updateCurrentAccount(accountId, currentAccountDTO);
     }
 
-    @PutMapping("/savingAccount/{accountId}")
-    @PreAuthorize("hasAuthority('SCOPE_ADMIN')")
-    public SavingAccountDTO updateSavingAccount(@PathVariable String accountId, @RequestBody SavingAccountDTO savingAccountDTO)  {
-        log.info("Update Saving Bank Account by id");
-        savingAccountDTO.setId(accountId);
-        return bankAccountService.updateSavingAccount(accountId, savingAccountDTO);
+    @GetMapping("/account/{accountId}/status")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
+    public String getBankAccountStatus(@PathVariable String accountId) throws BankAccountNotFoundException {
+        log.info("Get status of a bank account");
+        return String.valueOf(bankAccountService.getBankAccount(accountId).getStatus());
     }
 
     @GetMapping("/accounts/{customerId}")
