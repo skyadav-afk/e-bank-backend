@@ -28,11 +28,19 @@ public class BankAccountRestController {
         return bankAccountService.getBankAccount(accountId);
     }
 
+    @GetMapping("/account/{accountId}/details")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
+    public BankAccountDTO getBankAccountDetails(@PathVariable String accountId) throws BankAccountNotFoundException {
+        log.info("Get BankAccount details by id");
+        return bankAccountService.getBankAccount(accountId);
+    }
+
     @GetMapping("/accounts")
     @PreAuthorize("hasAuthority('SCOPE_USER')")
     public List<BankAccountDTO> getBankAccounts() {
-       log.info("Get All BankAccounts");
-       return bankAccountService.getAllBankAccounts();
+       log.info("Get All BankAccounts (max 100)");
+       List<BankAccountDTO> all = bankAccountService.getAllBankAccounts();
+       return all.size() > 100 ? all.subList(0, 100) : all;
     }
 
 
@@ -64,13 +72,6 @@ public class BankAccountRestController {
         log.info("Update Saving Bank Account by id");
         savingAccountDTO.setId(accountId);
         return bankAccountService.updateSavingAccount(accountId, savingAccountDTO);
-    }
-
-    @DeleteMapping("/account/{accountId}")
-    @PreAuthorize("hasAuthority('SCOPE_ADMIN')")
-    public void deleteBankAccount(@PathVariable String accountId) {
-       log.info("Delete Bank Account by id");
-       bankAccountService.deleteBankAccount(accountId);
     }
 
     @GetMapping("/accounts/{customerId}")
