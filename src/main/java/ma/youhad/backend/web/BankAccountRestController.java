@@ -52,13 +52,6 @@ public class BankAccountRestController {
        return bankAccountService.updateCurrentAccount(accountId, currentAccountDTO);
     }
 
-    @GetMapping("/account/{accountId}/status")
-    @PreAuthorize("hasAuthority('SCOPE_USER')")
-    public String getBankAccountStatus(@PathVariable String accountId) throws BankAccountNotFoundException {
-        log.info("Get status of a bank account");
-        return String.valueOf(bankAccountService.getBankAccount(accountId).getStatus());
-    }
-
     @GetMapping("/accounts/{customerId}")
     @PreAuthorize("hasAuthority('SCOPE_USER')")
     public List<BankAccountDTO> getBankAccountsByCustomer(@PathVariable long customerId) {
