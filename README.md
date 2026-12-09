@@ -236,3 +236,4 @@ Stay tuned for the **agentic AI enhancements**, and the **MongoDB-backed backend
 > Developed by **Youhad**  
 > © 2025
 
+
