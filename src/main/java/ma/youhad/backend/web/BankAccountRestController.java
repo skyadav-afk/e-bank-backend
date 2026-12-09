@@ -21,13 +21,6 @@ public class BankAccountRestController {
 
     private BankAccountService bankAccountService;
 
-    @GetMapping("/account/{accountId}/details")
-    @PreAuthorize("hasAuthority('SCOPE_USER')")
-    public BankAccountDTO getBankAccountDetails(@PathVariable String accountId) throws BankAccountNotFoundException {
-        log.info("Get BankAccount details by id");
-        return bankAccountService.getBankAccount(accountId);
-    }
-
     @GetMapping("/account/{accountId}/balance")
     @PreAuthorize("hasAuthority('SCOPE_USER')")
     public double getBankAccountBalance(@PathVariable String accountId) throws BankAccountNotFoundException {
