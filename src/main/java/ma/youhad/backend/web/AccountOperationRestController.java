@@ -25,6 +25,13 @@ public class AccountOperationRestController {
     public List<AccountOperationDTO> getAllOperations(){
         return accountOperationService.getAllOperations();
     }
+
+    @GetMapping("/account/{accountId}/pageOperations")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
+    public AccountHistoryDTO getAccountHistory(@PathVariable String accountId,
+                                               @RequestParam(name="page", defaultValue = "0") int page,
+                                               @RequestParam(name="size", defaultValue = "5") int size) throws BankAccountNotFoundException {
+        return accountOperationService.getAccountHistory(accountId,page,size);
     }
     @PostMapping("/account/{accountId}/debit")
     @PreAuthorize("hasAuthority('SCOPE_USER')")
