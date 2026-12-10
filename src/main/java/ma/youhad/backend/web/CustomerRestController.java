@@ -23,7 +23,7 @@ public class CustomerRestController {
         return customerService.getCustomers();
     }
 
-    @GetMapping("/customer/{id}")
+    @GetMapping("/customer/profile/{id}")
     @PreAuthorize("hasAuthority('SCOPE_USER')")
     public CustomerDTO getCustomer(@PathVariable long id) throws CustomerNotFoundException {
         log.info("Get customer by id");
