@@ -64,4 +64,23 @@ public class CustomerRestController {
         log.info("Search customer by Name");
         return customerService.searchCustomerByName(name);
     }
+
+    @GetMapping("/customers/count")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
+    public long countCustomers() {
+        log.info("Count customers");
+        return customerService.getCustomers().size();
+    }
+
+    @GetMapping("/customer/{id}/exists")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
+    public boolean customerExists(@PathVariable long id) {
+        log.info("Check customer exists");
+        try {
+            customerService.getCustomer(id);
+            return true;
+        } catch (CustomerNotFoundException e) {
+            return false;
+        }
+    }
 }
